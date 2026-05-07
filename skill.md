@@ -134,13 +134,13 @@ Guidelines:
    Provider-specific wrapper: some Superleap-hosted MCP servers expect the final user-facing authorization URL to be wrapped by the tenant MCP authorize route. For <subdomain>, URL-encode the OAuth `authorization_endpoint` URL you built above and present:
 
    ```text
-   https://<subdomain>.superleap.com/mcp/authorize?authorize_url=<urlencoded_oauth_authorize_url>
+   https://<subdomain>.superleap.com/mcp/authorize?authorize_url=<authorize_url>
    ```
 
    Generic Superleap tenant form:
 
    ```text
-   https://<subdomain>.superleap.com/mcp/authorize?authorize_url=<urlencoded_oauth_authorize_url>
+   https://<subdomain>.superleap.com/mcp/authorize?authorize_url=<authorize_url>
    ```
 
    Do not drop the underlying OAuth authorize URL parameters. Encode the complete URL, including `client_id`, `redirect_uri`, `state`, `code_challenge`, `resource`, and `scope` when present.
@@ -196,7 +196,7 @@ For example:
 MCP resource URL: https://mcp.superleap.com/apple/mcp
 Tenant/subdomain: apple
 Protected-resource metadata: https://mcp.superleap.com/apple/.well-known/oauth-protected-resource
-User-facing authorize wrapper: https://apple.superleap.com/mcp/authorize?authorize_url=<urlencoded_oauth_authorize_url>
+User-facing authorize wrapper: https://apple.superleap.com/mcp/authorize?authorize_url=<authorize_url>
 ```
 
 Critical rules:
@@ -296,13 +296,13 @@ For this provider, include the MCP resource URL as `resource=` in the authorizat
 When giving the authorization link to the user, do not present the raw `https://app.superleap.com/api/v1/oauth/authorize?...` URL directly if the tenant expects the MCP authorize wrapper. Wrap the complete URL-encoded OAuth authorization URL like this:
 
 ```text
-https://<subdomain>.superleap.com/mcp/authorize?authorize_url=<urlencoded_oauth_authorize_url>
+https://<subdomain>.superleap.com/mcp/authorize?authorize_url=<authorize_url>
 ```
 
 For <subdomain> specifically:
 
 ```text
-https://<subdomain>.superleap.com/mcp/authorize?authorize_url=<urlencoded_oauth_authorize_url>
+https://<subdomain>.superleap.com/mcp/authorize?authorize_url=<authorize_url>
 ```
 
 ## Hermes Configuration After Token Acquisition
