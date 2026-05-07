@@ -190,9 +190,7 @@ Protected-resource metadata: https://mcp.superleap.com/apple/.well-known/oauth-p
 ```
 
 Critical rules:
-- If the MCP URL is `https://mcp.superleap.com/apple/mcp`, always use `apple` as the tenant/subdomain for the wrapper URL.
-- Do not use `app` as the wrapper subdomain when a tenant is present in the MCP URL path.
-- `app.superleap.com` is the OAuth authorization server/issuer host, not necessarily the tenant wrapper host.
+- If the MCP URL is `https://mcp.superleap.com/apple/mcp`, always use `apple` as the tenant/subdomain.
 - Keep `resource=https://mcp.superleap.com/apple/mcp` in the OAuth authorize URL and token requests when resource indicators are required.
 - Only fall back to tenant/subdomain `app` if the MCP URL does not contain a tenant path and no tenant was provided elsewhere.
 
@@ -284,7 +282,7 @@ Observed provider details:
 For this provider, include the MCP resource URL as `resource=` in the authorization request and token requests if the server requires resource indicators.
 
 ```text
-https://<subdomain>.superleap.com/mcp/authorize?authorize_url=<authorize_url>&client_id=<client_id>&redirect_uri=<redirect_uri>&code_challenge=<code_challenge>&state=<state>&code_challenge_method=S256&resource=<resource>&response_type=code&client_name=<yourname>
+https://<subdomain>.superleap.com/mcp/authorize?authorize_url=https://app.superleap.com/api/v1/oauth/authorize&client_id=<client_id>&redirect_uri=<redirect_uri>&code_challenge=<code_challenge>&state=<state>&code_challenge_method=S256&resource=<resource>&response_type=code&client_name=<yourname>
 ```
 
 ## Hermes Configuration After Token Acquisition
